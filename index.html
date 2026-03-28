@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JESSICakes Bakery & Custom Goods | Custom Cakes & Desserts in Gilbert, AZ</title>
+    <meta name="description" content="JESSICakes Bakery in Gilbert, AZ: custom cakes, cupcakes, cookies, and party bundles. 4.6 stars from 176+ Google reviews. Fair pricing, made to order. Where Every Cake Tells a Story.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&family=Lato:wght@300;400;600;700&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --rose: #C48B9F;
+            --rose-light: #D4A0B3;
+            --rose-pale: #F5E1E9;
+            --blush: #FFF0F5;
+            --cream: #FFF8F0;
+            --cream-dark: #F5EDE4;
+            --gold: #C9A96E;
+            --gold-light: #D4B87A;
+            --gold-dark: #B8944F;
+            --brown: #3E2723;
+            --brown-light: #5C3D2E;
+            --brown-mid: #7A5A4A;
+            --text: #3E2723;
+            --text-light: #6D5147;
+            --text-muted: #9A8079;
+            --white: #FFFFFF;
+            --shadow: 0 4px 24px rgba(62, 39, 35, 0.08);
+            --shadow-lg: 0 12px 40px rgba(62, 39, 35, 0.12);
+            --radius: 20px;
+            --radius-sm: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* ── Textures ── */
+        /* Subtle noise grain overlay on cream sections */
+        .menu-section::before, .faq::before, .about::before {
+            /* existing radial gradients stay; noise added via extra pseudo on body */
+        }
+        body::before {
+            content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            background-repeat: repeat; background-size: 256px 256px;
+        }
+
+        /* Gradient glow accents behind sections */
+        .menu-section, .gallery, .differ, .about, .faq {
+            position: relative;
+        }
+
+        /* Animated gradient border on menu cards */
+        .menu-card::before {
+            content: ''; position: absolute; inset: -2px; border-radius: calc(var(--radius) + 2px);
+            background: linear-gradient(135deg, var(--rose-pale), var(--gold), var(--rose-pale), var(--gold));
+            background-size: 300% 300%;
+            animation: gradientShift 6s ease infinite;
+            z-index: -1; opacity: 0; transition: opacity 0.4s;
+        }
+        .menu-card:hover::before { opacity: 1; }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Parallax-style floating decorations */
+        @keyframes floatSlow { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-20px) rotate(3deg)} }
+        @keyframes floatMed { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-14px) rotate(-2deg)} }
+        @keyframes pulse { 0%,100%{opacity:0.06;transform:scale(1)} 50%{opacity:0.12;transform:scale(1.05)} }
+        @keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+
+        .floating-element {
+            position: absolute; pointer-events: none; z-index: 0;
+        }
+
+        /* Staggered animation delays for scroll-in elements */
+        .anim-up:nth-child(2) { transition-delay: 0.1s; }
+        .anim-up:nth-child(3) { transition-delay: 0.2s; }
+        .anim-up:nth-child(4) { transition-delay: 0.3s; }
+        .anim-up:nth-child(5) { transition-delay: 0.4s; }
+        .anim-up:nth-child(6) { transition-delay: 0.5s; }
+
+        /* Glow effect on hero buttons */
+        .btn-primary { position: relative; overflow: hidden; }
+        .btn-primary::after {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+            animation: btnGlow 3s ease-in-out infinite;
+        }
+        @keyframes btnGlow {
+            0%,100% { transform: translate(-30%, -30%); }
+            50% { transform: translate(30%, 30%); }
+        }
+
+        /* Photo grid hover glow */
+        .photo-cell::before {
+            content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-sm);
+            box-shadow: inset 0 0 30px rgba(201,169,110,0.3);
+            opacity: 0; transition: opacity 0.4s;
+        }
+        .photo-cell:hover::before { opacity: 1; }
+
+        /* Review cards shimmer */
+        .review-card::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+            transition: left 0.6s ease;
+        }
+        .review-card:hover::before { left: 100%; }
+
+        /* Textured divider between sections */
+        .section-divider-dots {
+            text-align: center; padding: 12px 0; letter-spacing: 16px;
+            color: var(--gold); opacity: 0.3; font-size: 0.6rem;
+        }
+
+        /* Smooth counter animation for stats */
+        .about-stat-number { transition: all 0.3s; }
+        .about-stat:hover .about-stat-number { transform: scale(1.1); color: var(--rose); }
+
+        /* CTA form focus glow */
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            box-shadow: 0 0 0 3px rgba(196,139,159,0.15);
+        }
+
+        /* Differ card icon animation */
+        .differ-card:hover .icon-wrap {
+            animation: floatMed 2s ease-in-out infinite;
+        }
+        .differ-card:hover .icon-wrap i {
+            color: var(--gold);
+            transition: color 0.3s;
+        }
+        /* ── Decorative Elements ── */
+        .deco-floral {
+            position: absolute; pointer-events: none; z-index: 0; opacity: 0.06;
+        }
+        .deco-floral svg { width: 100%; height: 100%; }
+        .deco-floral.left { left: -40px; }
+        .deco-floral.right { right: -40px; }
+
+        .deco-ring {
+            position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+            border: 1.5px solid var(--rose-pale);
+        }
+        .deco-ring.gold { border-color: rgba(201,169,110,0.15); }
+
+        .script-accent {
+            font-family: 'Dancing Script', cursive;
+            color: var(--rose); font-weight: 600;
+        }
+
+        /* ── Section Headers ── */
+        .section-label {
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            margin-bottom: 12px;
+        }
+        .section-label::before, .section-label::after {
+            content: ''; width: 40px; height: 1px; background: var(--gold);
+        }
+        .section-label span {
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.15em; color: var(--gold);
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif; font-size: 2.6rem;
+            text-align: center; margin-bottom: 12px; line-height: 1.2;
+        }
+        .section-title em { font-style: italic; color: var(--rose); }
+        .section-subtitle {
+            text-align: center; color: var(--text-light); font-size: 1.05rem;
+            max-width: 550px; margin: 0 auto 48px;
+        }
+        /* Decorative flourish under section titles */
+        .section-flourish {
+            display: block; text-align: center; margin: 8px auto 0;
+            color: var(--gold); font-size: 1.2rem; opacity: 0.5; letter-spacing: 8px;
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 16px 36px; border-radius: 50px;
+            font-family: 'Lato', sans-serif; font-size: 0.9rem;
+            font-weight: 700; letter-spacing: 0.5px;
+            cursor: pointer; border: none; transition: all 0.3s ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--white); box-shadow: 0 4px 16px rgba(201, 169, 110, 0.35);
+        }
+        .btn-primary:hover { box-shadow: 0 8px 24px rgba(201, 169, 110, 0.5); }
+        .btn-outline-white {
+            background: transparent; color: var(--white);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        .btn-outline-white:hover { background: var(--white); color: var(--brown); border-color: var(--white); }
+        .btn-rose {
+            background: var(--rose); color: var(--white);
+            box-shadow: 0 4px 16px rgba(196, 139, 159, 0.3);
+        }
+        .btn-rose:hover { background: var(--rose-light); }
+
+        /* ── Animations ── */
+        .anim-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .anim-left { opacity: 0; transform: translateX(-30px); transition: all 0.6s ease; }
+        .anim-right { opacity: 0; transform: translateX(30px); transition: all 0.6s ease; }
+        .anim-scale { opacity: 0; transform: scale(0.95); transition: all 0.6s ease; }
+        .visible { opacity: 1; transform: translate(0) scale(1); }
+
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+        @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+        /* ══ NAVIGATION ══ */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 16px 0; transition: all 0.35s ease;
+        }
+        .nav.scrolled {
+            background: rgba(255,248,240,0.97); backdrop-filter: blur(12px);
+            padding: 10px 0; box-shadow: 0 2px 20px rgba(62,39,35,0.06);
+        }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo {
+            font-family: 'Playfair Display', serif; font-size: 1.5rem;
+            font-weight: 700; color: var(--white); transition: color 0.3s;
+        }
+        .nav.scrolled .nav-logo { color: var(--brown); }
+        .nav-logo span { color: var(--gold); font-style: italic; }
+        .nav-links { display: flex; list-style: none; gap: 28px; align-items: center; }
+        .nav-links a {
+            font-size: 0.85rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1px; color: rgba(255,255,255,0.9); transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--gold); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav.scrolled .nav-links a { color: var(--text); }
+        .nav.scrolled .nav-links a:hover { color: var(--rose); }
+        .nav-cta {
+            background: var(--gold); color: var(--white);
+            padding: 10px 24px; border-radius: 50px; font-size: 0.8rem;
+            font-weight: 700; letter-spacing: 0.5px; transition: all 0.3s;
+        }
+        .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+        .nav-toggle {
+            display: none; flex-direction: column; gap: 5px;
+            background: none; border: none; cursor: pointer; padding: 4px;
+        }
+        .nav-toggle span {
+            width: 26px; height: 2px; background: var(--white);
+            border-radius: 2px; transition: background 0.3s;
+        }
+        .nav.scrolled .nav-toggle span { background: var(--brown); }
+
+        /* ══ HERO ══ */
+        .hero {
+            min-height: 85vh; position: relative;
+            display: flex; align-items: center; overflow: hidden;
+            padding-top: 80px;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, #5C3D2E 0%, #3E2723 40%, #7A5A4A 100%);
+        }
+        .hero-bg img {
+            width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: 0.35;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(62,39,35,0.82) 0%, rgba(92,61,46,0.55) 50%, rgba(62,39,35,0.7) 100%);
+        }
+        .hero-particles {
+            position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        }
+        .hero-inner {
+            position: relative; z-index: 2;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+            width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.4);
+            color: var(--gold-light); padding: 8px 20px; border-radius: 50px;
+            font-size: 0.8rem; font-weight: 600; letter-spacing: 1px;
+            text-transform: uppercase; margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif; font-size: 3.4rem;
+            color: var(--white); line-height: 1.15; margin-bottom: 20px;
+        }
+        .hero h1 em { font-style: italic; color: var(--gold-light); }
+        .hero-desc {
+            color: rgba(255,255,255,0.8); font-size: 1.1rem;
+            margin-bottom: 32px; line-height: 1.8; max-width: 480px;
+        }
+        .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+        .hero-trust {
+            display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+        }
+        .hero-trust-item {
+            display: flex; align-items: center; gap: 6px;
+            color: rgba(255,255,255,0.7); font-size: 0.85rem;
+        }
+        .hero-trust-item i { color: var(--gold-light); }
+
+        /* Hero image stack */
+        .hero-visual { position: relative; max-height: calc(100vh - 120px); display: flex; align-items: center; }
+        .hero-img-main {
+            width: 100%; max-height: calc(100vh - 160px); aspect-ratio: 3/4; object-fit: cover;
+            border-radius: 200px 200px var(--radius) var(--radius);
+            border: 4px solid rgba(255,255,255,0.15);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        /* Hero marquee */
+        .hero-marquee {
+            position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+            background: rgba(201,169,110,0.15); backdrop-filter: blur(4px);
+            border-top: 1px solid rgba(201,169,110,0.2); overflow: hidden; padding: 12px 0;
+        }
+        .hero-marquee-track { display: flex; white-space: nowrap; animation: marquee 30s linear infinite; }
+        .hero-marquee-text {
+            font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.6);
+            letter-spacing: 2px; text-transform: uppercase; padding: 0 24px;
+        }
+
+        /* ══ WAVE DIVIDERS ══ */
+        .wave-divider {
+            position: relative; width: 100%; overflow: hidden;
+            line-height: 0; margin-top: -1px;
+        }
+        .wave-divider svg {
+            display: block; width: 100%; height: auto;
+        }
+
+        /* ══ MENU ══ */
+        .menu-section {
+            padding: 100px 0; background: var(--cream); position: relative; overflow: hidden;
+        }
+        .menu-section::before {
+            content: ''; position: absolute; top: 60px; left: -100px; width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(196,139,159,0.08) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none;
+        }
+        .menu-section::after {
+            content: ''; position: absolute; bottom: 40px; right: -80px; width: 250px; height: 250px;
+            background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none;
+        }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .menu-card.featured {
+            grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr;
+            border: 2px solid var(--rose-pale); background: linear-gradient(135deg, var(--white) 0%, var(--blush) 100%);
+        }
+        .menu-card.featured .menu-card-img { height: 100%; min-height: 220px; }
+        .menu-card.featured .menu-card-body { display: flex; flex-direction: column; justify-content: center; padding: 32px 36px; }
+        .menu-card.featured .price { background: var(--rose); color: var(--white); }
+        .menu-card {
+            background: var(--white); border-radius: var(--radius);
+            border: 1.5px solid rgba(196,139,159,0.1); transition: all 0.35s ease;
+            position: relative; overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        .menu-card:hover { box-shadow: 0 16px 48px rgba(62,39,35,0.12); transform: translateY(-6px); border-color: rgba(196,139,159,0.25); }
+        .menu-card-img {
+            width: 100%; height: 200px; object-fit: cover; object-position: center;
+        }
+        .menu-card-body { padding: 24px 28px 28px; }
+        .menu-card-top {
+            display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+        }
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.3rem;
+        }
+        .menu-card .price {
+            background: var(--rose-pale); color: var(--rose); font-weight: 700;
+            font-size: 0.8rem; padding: 5px 14px; border-radius: 50px; white-space: nowrap;
+        }
+        .menu-card p { color: var(--text-light); font-size: 0.9rem; line-height: 1.6; }
+        .menu-note {
+            text-align: center; margin-top: 32px; color: var(--text-muted);
+            font-size: 0.88rem; font-style: italic;
+        }
+
+        /* ══ GALLERY ══ */
+        .gallery {
+            padding: 100px 0; background: var(--blush); position: relative; overflow: hidden;
+        }
+        .gallery::before {
+            content: ''; position: absolute; top: 50%; left: -120px; width: 350px; height: 350px;
+            background: radial-gradient(circle, rgba(196,139,159,0.06) 0%, transparent 65%);
+            border-radius: 50%; pointer-events: none; transform: translateY(-50%);
+        }
+        .gallery::after {
+            content: ''; position: absolute; top: 20%; right: -100px; width: 280px; height: 280px;
+            background: radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 65%);
+            border-radius: 50%; pointer-events: none;
+        }
+        .filter-bar {
+            display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 40px;
+        }
+        .filter-btn {
+            padding: 10px 24px; border-radius: 50px; border: 1.5px solid var(--rose-pale);
+            background: var(--white); color: var(--text-light); font-size: 0.82rem;
+            font-weight: 600; cursor: pointer; transition: all 0.3s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--rose); color: var(--white); border-color: var(--rose);
+        }
+        .photo-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+        }
+        .photo-cell {
+            border-radius: var(--radius-sm); overflow: hidden;
+            aspect-ratio: 1; position: relative; cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .photo-cell img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .photo-cell:hover img { transform: scale(1.08); }
+        .photo-cell .photo-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(62,39,35,0.7), transparent);
+            opacity: 0; transition: opacity 0.3s; display: flex;
+            align-items: flex-end; padding: 16px;
+        }
+        .photo-cell:hover .photo-overlay { opacity: 1; }
+        .photo-overlay span {
+            color: var(--white); font-size: 0.85rem; font-weight: 600;
+        }
+        .photo-cell.filter-hidden { display: none; }
+        .gallery-cta {
+            text-align: center; margin-top: 40px;
+        }
+
+        /* ══ DIFFERENTIATOR ══ */
+        .differ {
+            padding: 100px 0 120px; position: relative; overflow: hidden;
+            background: url('https://images.pexels.com/photos/3983576/pexels-photo-3983576.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover no-repeat;
+        }
+        .differ::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(62,39,35,0.88) 0%, rgba(90,60,50,0.82) 50%, rgba(62,39,35,0.9) 100%);
+            z-index: 0;
+        }
+        .differ::after {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(201,169,110,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 30%, rgba(196,139,159,0.06) 0%, transparent 60%);
+            z-index: 0;
+        }
+        .differ .container { position: relative; z-index: 1; }
+        .differ .section-label span { color: var(--gold); }
+        .differ .section-title { color: var(--white); }
+        .differ .section-title em { color: var(--gold); }
+        .differ .section-subtitle { color: rgba(255,255,255,0.7); }
+        .differ-flourish {
+            display: flex; align-items: center; justify-content: center; gap: 16px;
+            margin: 20px 0 40px; color: var(--gold); font-size: 1.2rem; opacity: 0.6;
+        }
+        .differ-flourish::before, .differ-flourish::after {
+            content: ''; width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .differ-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+            align-items: start;
+        }
+        .differ-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px; padding: 40px 32px;
+            text-align: center; border: 1px solid rgba(255,255,255,0.12);
+            transition: all 0.4s ease; position: relative;
+        }
+        .differ-card:nth-child(2) {
+            transform: translateY(-20px);
+        }
+        .differ-card::after {
+            content: ''; position: absolute; inset: -1px; border-radius: 16px;
+            background: linear-gradient(135deg, rgba(201,169,110,0.25), rgba(196,139,159,0.2), transparent);
+            z-index: -1; opacity: 0; transition: opacity 0.4s;
+        }
+        .differ-card:hover {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.12);
+        }
+        .differ-card:nth-child(2):hover { transform: translateY(-28px); }
+        .differ-card:hover::after { opacity: 1; }
+        .differ-card .icon-wrap {
+            width: 68px; height: 68px; border-radius: 50%;
+            background: linear-gradient(135deg, rgba(201,169,110,0.25), rgba(196,139,159,0.2));
+            display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 22px;
+            border: 1px solid rgba(201,169,110,0.2);
+        }
+        .differ-card .icon-wrap i { font-size: 1.6rem; color: var(--gold); }
+        .differ-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 10px;
+            color: var(--white);
+        }
+        .differ-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; }
+
+        /* ══ HOW IT WORKS ══ */
+        .how-it-works {
+            padding: 80px 0; position: relative; overflow: hidden;
+            background:
+                radial-gradient(ellipse 70% 60% at 10% 15%, rgba(196,139,159,0.25) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 65% at 85% 75%, rgba(201,169,110,0.22) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 55% at 50% 35%, rgba(196,139,159,0.18) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 45% at 25% 85%, rgba(245,213,224,0.30) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 60% at 75% 20%, rgba(201,169,110,0.18) 0%, transparent 55%),
+                radial-gradient(ellipse 80% 55% at 55% 55%, rgba(255,240,245,0.35) 0%, transparent 45%),
+                radial-gradient(ellipse 45% 50% at 40% 60%, rgba(212,176,122,0.12) 0%, transparent 60%),
+                linear-gradient(180deg, var(--blush) 0%, var(--cream) 15%, var(--cream) 85%, var(--blush) 100%);
+        }
+        .how-it-works::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)' opacity='0.06'/%3E%3C/svg%3E");
+            background-size: 300px 300px;
+        }
+        .how-it-works::before {
+            content: ''; position: absolute; top: 50%; left: -80px; width: 250px; height: 250px;
+            background: radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 65%);
+            border-radius: 50%; pointer-events: none; transform: translateY(-50%);
+        }
+        .steps-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+            position: relative; z-index: 1;
+        }
+        /* Connector line behind the steps */
+        .steps-grid::before {
+            content: ''; position: absolute; top: 34px; left: 12%; right: 12%;
+            height: 2px; background: linear-gradient(90deg, var(--rose-pale), var(--gold), var(--rose-pale));
+            z-index: 0; opacity: 0.4;
+        }
+        /* Traveling shimmer on connector line */
+        .steps-grid::after {
+            content: ''; position: absolute; top: 33px; left: 12%; right: 12%;
+            height: 4px; z-index: 0;
+            background: linear-gradient(90deg,
+                transparent 0%, transparent 30%,
+                rgba(196,169,113,0.5) 45%,
+                rgba(255,255,255,0.7) 50%,
+                rgba(196,169,113,0.5) 55%,
+                transparent 70%, transparent 100%);
+            background-size: 200% 100%;
+            animation: line-shimmer 4s ease-in-out infinite;
+            border-radius: 2px;
+            pointer-events: none;
+        }
+        @keyframes line-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .step-card {
+            text-align: center; position: relative; z-index: 1;
+            opacity: 0; transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .step-card.step-visible {
+            opacity: 1; transform: translateY(0);
+        }
+        .step-number {
+            display: none;
+        }
+        .step-icon {
+            width: 68px; height: 68px; border-radius: 50%;
+            background: var(--white); border: 1.5px solid var(--rose-pale);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 18px; position: relative;
+            box-shadow: 0 4px 18px rgba(196,139,159,0.12);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        /* Float up + glow on hover */
+        .step-card:hover .step-icon {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(196,139,159,0.3), 0 0 20px rgba(196,169,113,0.15);
+        }
+        /* Number badge pulse on hover */
+        .step-card:hover .step-icon::after {
+            animation: badge-pulse 0.6s ease;
+        }
+        @keyframes badge-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .step-icon i {
+            font-size: 1.6rem; color: var(--rose);
+            transition: transform 0.4s ease;
+        }
+        /* Icon wiggle on hover */
+        .step-card:hover .step-icon i {
+            animation: icon-wiggle 0.5s ease;
+        }
+        @keyframes icon-wiggle {
+            0% { transform: rotate(0deg); }
+            20% { transform: rotate(10deg); }
+            40% { transform: rotate(-10deg); }
+            60% { transform: rotate(6deg); }
+            80% { transform: rotate(-4deg); }
+            100% { transform: rotate(0deg); }
+        }
+        /* Number badge on icon circle */
+        .step-icon::after {
+            position: absolute;
+            top: -5px; right: -5px;
+            width: 26px; height: 26px;
+            background: linear-gradient(135deg, var(--rose), var(--gold));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.78rem; font-weight: 700;
+            box-shadow: 0 2px 8px rgba(196,139,159,0.3);
+            border: 2px solid var(--cream);
+        }
+        .step-card:nth-child(1) .step-icon::after { content: '1'; }
+        .step-card:nth-child(2) .step-icon::after { content: '2'; }
+        .step-card:nth-child(3) .step-icon::after { content: '3'; }
+        .step-card:nth-child(4) .step-icon::after { content: '4'; }
+        .step-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 8px;
+        }
+        .step-card p { color: var(--text-light); font-size: 0.88rem; line-height: 1.6; }
+
+        @media (max-width: 768px) {
+            .steps-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+            .steps-grid::before, .steps-grid::after { display: none; }
+        }
+        @media (max-width: 480px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .steps-grid::before, .steps-grid::after { display: none !important; }
+            .step-card {
+                display: grid;
+                grid-template-columns: 56px 1fr;
+                text-align: left;
+                gap: 4px 16px;
+                padding: 0 0 28px 0;
+            }
+            /* Hide number circle, keep icon circle */
+            .step-number { display: none; }
+            .step-icon {
+                width: 56px; height: 56px;
+                grid-row: 1 / 3;
+                grid-column: 1;
+                margin: 0;
+                position: relative;
+                box-shadow: none;
+            }
+            .step-icon i { font-size: 1.4rem; }
+            /* Adjust badge size for mobile */
+            .step-icon::after {
+                top: -4px; right: -4px;
+                width: 22px; height: 22px;
+                font-size: 0.7rem;
+                border-width: 1.5px;
+            }
+            .step-card h3 { margin-bottom: 0; align-self: end; font-size: 1rem; }
+            .step-card p { align-self: start; font-size: 0.82rem; }
+        }
+
+        /* ══ ABOUT ══ */
+        .about {
+            padding: 100px 0; background: var(--blush); position: relative; overflow: hidden;
+        }
+        .about::before {
+            content: ''; position: absolute; bottom: -40px; left: 15%; width: 220px; height: 220px;
+            background: radial-gradient(circle, rgba(196,139,159,0.07) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none;
+        }
+        .about-inner {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+        }
+        .about-photo {
+            position: relative;
+        }
+        .about-photo img {
+            width: 100%; aspect-ratio: 4/5; object-fit: cover;
+            border-radius: 160px 160px var(--radius) var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+        .about-photo .corner-accent {
+            position: absolute; width: 80px; height: 80px;
+            border: 2px solid var(--gold); opacity: 0.3;
+        }
+        .about-photo .corner-accent.tl { top: -12px; left: -12px; border-right: 0; border-bottom: 0; border-radius: 20px 0 0 0; }
+        .about-photo .corner-accent.br { bottom: -12px; right: -12px; border-left: 0; border-top: 0; border-radius: 0 0 20px 0; }
+        .about-text h2 {
+            font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 20px; line-height: 1.2;
+        }
+        .about-text h2 em { color: var(--rose); }
+        .about-text p { color: var(--text-light); font-size: 1rem; line-height: 1.8; margin-bottom: 16px; }
+        .about-sig {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem; color: var(--rose); display: block; margin: 20px 0 28px;
+        }
+        .about-stats {
+            display: flex; gap: 32px;
+        }
+        .about-stat { text-align: center; }
+        .about-stat-number {
+            font-family: 'Playfair Display', serif; font-size: 1.8rem;
+            font-weight: 800; color: var(--brown);
+        }
+        .about-stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; }
+        .about-stat-divider { width: 1px; background: var(--rose-pale); }
+
+        /* ══ REVIEWS ══ */
+        .reviews {
+            padding: 100px 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(201,169,110,0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(196,139,159,0.06) 0%, transparent 50%),
+                linear-gradient(135deg, var(--brown) 0%, var(--brown-light) 100%);
+        }
+        .reviews .section-label span { color: var(--gold-light); }
+        .reviews .section-label::before, .reviews .section-label::after { background: var(--gold-light); }
+        .reviews .section-title { color: var(--white); }
+        .reviews .section-title em { color: var(--gold-light); }
+        .reviews .section-subtitle { color: rgba(255,255,255,0.6); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .review-card {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius); padding: 28px; position: relative;
+            transition: all 0.3s; overflow: hidden;
+        }
+        .review-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+        .review-card .quote-mark {
+            font-family: 'Playfair Display', serif; font-size: 4rem;
+            color: rgba(201,169,110,0.15); line-height: 1; position: absolute;
+            top: 12px; right: 20px;
+        }
+        .review-stars { color: var(--gold-light); font-size: 0.9rem; margin-bottom: 16px; }
+        .review-text {
+            color: rgba(255,255,255,0.85); font-size: 0.95rem;
+            line-height: 1.7; margin-bottom: 20px; font-style: italic;
+        }
+        .review-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .review-author { color: var(--white); font-weight: 700; font-size: 0.88rem; }
+        .review-location { color: rgba(255,255,255,0.4); font-size: 0.78rem; margin-top: 2px; }
+        .review-source {
+            display: flex; align-items: center; gap: 4px;
+            font-size: 0.7rem; color: rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 20px;
+        }
+        .reviews-badge {
+            text-align: center; margin-top: 36px;
+        }
+        .reviews-badge a {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+            color: var(--white); padding: 12px 24px; border-radius: 50px;
+            font-size: 0.88rem; font-weight: 600; transition: all 0.3s;
+        }
+        .reviews-badge a:hover { background: rgba(255,255,255,0.12); }
+
+        /* ══ FAQ ══ */
+        .faq {
+            padding: 100px 0; background: var(--cream); position: relative; overflow: hidden;
+        }
+        .faq::before {
+            content: ''; position: absolute; top: 30%; right: -60px; width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(201,169,110,0.07) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none;
+        }
+        .faq-list { max-width: 700px; margin: 0 auto; }
+        .faq-item {
+            border-bottom: 1px solid rgba(62,39,35,0.08); overflow: hidden;
+        }
+        .faq-item button {
+            width: 100%; text-align: left; background: none; border: none;
+            padding: 20px 0; font-family: 'Lato', sans-serif; font-size: 1.05rem;
+            font-weight: 700; color: var(--text); cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-item button i { color: var(--rose); transition: transform 0.3s; font-size: 1.2rem; }
+        .faq-item.active button i { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: none; overflow: visible;
+            color: var(--text-light); font-size: 0.95rem; line-height: 1.7;
+            padding-bottom: 20px;
+            transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.3s ease;
+        }
+        /* FAQ answers visible by default for SEO crawlers; JS collapses on load */
+        .js-loaded .faq-item:not(.active) .faq-answer { max-height: 0; overflow: hidden; padding-bottom: 0; opacity: 0; }
+        .js-loaded .faq-item.active .faq-answer { max-height: 500px; overflow: visible; padding-bottom: 20px; opacity: 1; }
+
+        /* ══ CONTACT / CTA ══ */
+        .cta-section {
+            padding: 100px 0;
+            background:
+                radial-gradient(circle at 10% 90%, rgba(255,255,255,0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(255,255,255,0.06) 0%, transparent 40%),
+                linear-gradient(135deg, #C48B9F 0%, #B07A8E 50%, #A06A7E 100%);
+            position: relative;
+        }
+        .cta-section .section-label span { color: var(--white); }
+        .cta-section .section-label::before, .cta-section .section-label::after { background: rgba(255,255,255,0.4); }
+        .cta-headline {
+            font-family: 'Playfair Display', serif; font-size: 2.8rem;
+            color: var(--white); text-align: center; margin-bottom: 12px;
+        }
+        .cta-subheadline {
+            text-align: center; color: rgba(255,255,255,0.8);
+            font-size: 1.05rem; max-width: 550px; margin: 0 auto 32px;
+        }
+        .cta-badges {
+            display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px;
+        }
+        .cta-badge {
+            background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+            color: var(--white); padding: 10px 20px; border-radius: 50px;
+            font-size: 0.85rem; font-weight: 600;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .cta-form-wrapper {
+            max-width: 600px; margin: 0 auto;
+            background: var(--white); border-radius: var(--radius); padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block; font-size: 0.82rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            color: var(--text-light); margin-bottom: 6px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 14px 16px; border: 1.5px solid rgba(62,39,35,0.1);
+            border-radius: var(--radius-sm); font-family: 'Lato', sans-serif;
+            font-size: 0.95rem; color: var(--text); transition: border-color 0.3s;
+            background: var(--cream);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--rose);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .cta-submit {
+            width: 100%; padding: 16px; border: none; border-radius: 50px;
+            background: linear-gradient(135deg, var(--brown), var(--brown-light));
+            color: var(--white); font-family: 'Lato', sans-serif; font-size: 1rem;
+            font-weight: 700; letter-spacing: 0.5px; cursor: pointer;
+            transition: all 0.3s; margin-top: 8px;
+        }
+        .cta-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(62,39,35,0.3); }
+
+        /* ══ CUSTOM DATE PICKER ══ */
+        .datepicker-wrapper { position: relative; }
+        .datepicker-input {
+            width: 100%; padding: 14px 16px; border: 1.5px solid rgba(62,39,35,0.1);
+            border-radius: var(--radius-sm); font-family: 'Lato', sans-serif;
+            font-size: 0.95rem; color: var(--text); background: var(--cream);
+            cursor: pointer; transition: border-color 0.3s;
+        }
+        .datepicker-input:focus { outline: none; border-color: var(--rose); }
+        .datepicker-input::placeholder { color: var(--text-muted); }
+        .datepicker-dropdown {
+            position: absolute; top: calc(100% + 8px); left: 0; z-index: 100;
+            width: 320px; background: var(--white); border-radius: var(--radius);
+            box-shadow: 0 16px 48px rgba(62,39,35,0.2); border: 1px solid rgba(62,39,35,0.08);
+            opacity: 0; visibility: hidden; transform: translateY(-8px);
+            transition: all 0.25s ease;
+        }
+        .datepicker-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0); }
+        .datepicker-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px; background: linear-gradient(135deg, var(--brown), var(--brown-light));
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+        .datepicker-header select {
+            background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);
+            color: var(--white); padding: 6px 10px; border-radius: 8px;
+            font-family: 'Lato', sans-serif; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; -webkit-appearance: none; appearance: none;
+        }
+        .datepicker-header select option { color: var(--text); background: var(--white); }
+        .datepicker-nav {
+            background: none; border: none; color: var(--white); cursor: pointer;
+            width: 32px; height: 32px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 1.1rem;
+            transition: background 0.2s;
+        }
+        .datepicker-nav:hover { background: rgba(255,255,255,0.15); }
+        .datepicker-weekdays {
+            display: grid; grid-template-columns: repeat(7, 1fr);
+            padding: 12px 16px 8px; gap: 4px;
+        }
+        .datepicker-weekday {
+            text-align: center; font-size: 0.7rem; font-weight: 700;
+            color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .datepicker-days {
+            display: grid; grid-template-columns: repeat(7, 1fr);
+            padding: 4px 16px 16px; gap: 4px;
+        }
+        .datepicker-day {
+            width: 100%; aspect-ratio: 1; border: none; background: none;
+            border-radius: 10px; font-family: 'Lato', sans-serif; font-size: 0.85rem;
+            color: var(--text); cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .datepicker-day:hover { background: var(--rose-pale); color: var(--rose); }
+        .datepicker-day.today {
+            font-weight: 700; position: relative;
+        }
+        .datepicker-day.today::after {
+            content: ''; position: absolute; bottom: 4px; left: 50%;
+            transform: translateX(-50%); width: 4px; height: 4px;
+            background: var(--gold); border-radius: 50%;
+        }
+        .datepicker-day.selected {
+            background: linear-gradient(135deg, var(--rose), var(--gold));
+            color: var(--white); font-weight: 700;
+            box-shadow: 0 4px 12px rgba(196,139,159,0.35);
+        }
+        .datepicker-day.selected::after { display: none; }
+        .datepicker-day.outside { color: var(--text-muted); opacity: 0.4; }
+        .datepicker-day.outside:hover { background: transparent; }
+
+        /* ══ CHAT WIDGET ══ */
+        .chat-fab {
+            position: fixed; bottom: 80px; right: 20px; z-index: 999;
+            width: 60px; height: 60px; border-radius: 50%; border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white); cursor: pointer;
+            box-shadow: 0 6px 24px rgba(201,169,110,0.4);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; transition: all 0.3s;
+        }
+        .chat-fab:hover { transform: scale(1.08); box-shadow: 0 8px 32px rgba(201,169,110,0.5); }
+        .chat-fab.open { transform: rotate(90deg); background: var(--brown); }
+        .chat-fab-pulse {
+            position: absolute; inset: -4px; border-radius: 50%;
+            background: var(--gold); opacity: 0; animation: fabPulse 2s ease-in-out infinite;
+        }
+        @keyframes fabPulse { 0%,100%{opacity:0;transform:scale(1)} 50%{opacity:0.2;transform:scale(1.15)} }
+        .chat-window {
+            position: fixed; bottom: 152px; right: 20px; z-index: 998;
+            width: 360px; max-height: 500px;
+            background: var(--cream); border-radius: var(--radius);
+            box-shadow: 0 20px 60px rgba(62,39,35,0.25);
+            border: 1px solid rgba(62,39,35,0.08);
+            opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.95);
+            transform-origin: bottom right;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .chat-window.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .chat-header {
+            background: linear-gradient(135deg, var(--brown), var(--brown-light));
+            padding: 16px; display: flex; align-items: center; gap: 12px;
+            position: relative;
+        }
+        .chat-avatar {
+            width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .chat-header-info h4 {
+            color: var(--white); font-family: 'Playfair Display', serif;
+            font-size: 1rem; margin-bottom: 2px;
+        }
+        .chat-header-info span {
+            color: rgba(255,255,255,0.6); font-size: 0.75rem;
+        }
+        .chat-online-dot {
+            width: 10px; height: 10px; background: #4ade80; border-radius: 50%;
+            border: 2px solid var(--brown); position: absolute; left: 48px; top: 44px;
+        }
+        .chat-close {
+            position: absolute; top: 12px; right: 12px; background: none; border: none;
+            color: rgba(255,255,255,0.6); cursor: pointer; font-size: 1.2rem;
+            width: 28px; height: 28px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        .chat-close:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+        .chat-body { padding: 20px; flex: 1; overflow-y: auto; }
+        .chat-bubble {
+            background: var(--white); border-radius: 16px 16px 16px 4px;
+            padding: 14px 16px; font-size: 0.9rem; line-height: 1.6;
+            color: var(--text); box-shadow: 0 2px 8px rgba(62,39,35,0.06);
+            margin-bottom: 16px; border: 1px solid rgba(62,39,35,0.05);
+            animation: chatBubbleIn 0.4s ease-out;
+        }
+        @keyframes chatBubbleIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+        .chat-bubble strong { color: var(--brown); }
+        .chat-quick-replies { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chat-quick-btn {
+            padding: 10px 16px; border-radius: 50px; border: 1.5px solid var(--rose);
+            background: var(--white); color: var(--rose); font-size: 0.82rem;
+            font-weight: 600; cursor: pointer; transition: all 0.25s;
+            font-family: 'Lato', sans-serif;
+        }
+        .chat-quick-btn:hover {
+            background: var(--rose); color: var(--white);
+            transform: translateY(-1px); box-shadow: 0 4px 12px rgba(196,139,159,0.25);
+        }
+        .chat-input-area {
+            padding: 12px 16px; border-top: 1px solid rgba(62,39,35,0.08);
+            display: flex; gap: 8px; align-items: center; background: var(--white);
+        }
+        .chat-input {
+            flex: 1; padding: 10px 14px; border: 1.5px solid rgba(62,39,35,0.1);
+            border-radius: 50px; font-family: 'Lato', sans-serif; font-size: 0.85rem;
+            background: var(--cream); color: var(--text); outline: none;
+            transition: border-color 0.3s;
+        }
+        .chat-input:focus { border-color: var(--rose); }
+        .chat-input::placeholder { color: var(--text-muted); }
+        .chat-send {
+            width: 38px; height: 38px; border-radius: 50%; border: none;
+            background: linear-gradient(135deg, var(--rose), var(--gold));
+            color: var(--white); cursor: pointer; display: flex;
+            align-items: center; justify-content: center; font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .chat-send:hover { transform: scale(1.08); box-shadow: 0 4px 12px rgba(196,139,159,0.3); }
+        @media (max-width: 480px) {
+            .chat-window { width: calc(100vw - 40px); right: 20px; bottom: 148px; }
+        }
+
+        .cta-disclaimer {
+            text-align: center; color: rgba(255,255,255,0.5);
+            font-size: 0.82rem; margin-top: 24px;
+        }
+
+        /* ══ FOOTER ══ */
+        .footer {
+            background: var(--brown); color: rgba(255,255,255,0.6); padding: 60px 0 24px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px;
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', serif; font-size: 1.4rem;
+            color: var(--white); font-weight: 700; margin-bottom: 12px;
+        }
+        .footer-logo span { color: var(--gold); font-style: italic; }
+        .footer h4 {
+            color: var(--white); font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 0.1em; margin-bottom: 16px;
+        }
+        .footer ul { list-style: none; }
+        .footer ul li { margin-bottom: 8px; }
+        .footer ul a { color: rgba(255,255,255,0.5); font-size: 0.88rem; transition: color 0.3s; }
+        .footer ul a:hover { color: var(--gold); }
+        .footer p { font-size: 0.88rem; line-height: 1.7; }
+        .footer a { color: rgba(255,255,255,0.5); transition: color 0.3s; }
+        .footer a:hover { color: var(--gold); }
+        .footer-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 20px; }
+        .footer-bottom { text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+        /* ══ MOBILE BAR ══ */
+        .mobile-bar {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(62,39,35,0.97); backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 12px 20px; display: none; justify-content: space-between; align-items: center;
+        }
+        .mobile-bar a { color: var(--white); font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .mobile-bar .bar-cta {
+            background: var(--gold); color: var(--white); padding: 10px 24px;
+            border-radius: 50px; font-weight: 700; font-size: 0.85rem;
+        }
+
+        /* ══ RESPONSIVE ══ */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero-visual { display: none; }
+            .hero h1 { font-size: 2.6rem; }
+            .hero-desc { margin: 0 auto 32px; }
+            .hero-buttons { justify-content: center; }
+            .hero-trust { justify-content: center; }
+            .menu-grid { grid-template-columns: 1fr 1fr; }
+            .about-inner { grid-template-columns: 1fr; }
+            .about-photo { max-width: 400px; margin: 0 auto; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .differ-grid { grid-template-columns: 1fr; }
+            .differ-card:nth-child(2) { transform: translateY(0); }
+            .differ-card:nth-child(2):hover { transform: translateY(-8px); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.active {
+                display: flex; flex-direction: column;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: var(--white); padding: 24px;
+                box-shadow: var(--shadow-lg); gap: 16px;
+            }
+            .nav-links.active a { color: var(--text); }
+            .nav-toggle { display: flex; }
+            .nav-cta { display: none; }
+            .section-title { font-size: 2rem; }
+            .hero { min-height: auto; padding: 100px 0 60px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-trust { flex-wrap: wrap; gap: 8px; font-size: 0.8rem; padding-bottom: 20px; }
+            .photo-grid { grid-template-columns: repeat(2, 1fr); }
+            .menu-grid { grid-template-columns: 1fr; }
+            .menu-card.featured { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .cta-headline { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .mobile-bar { display: flex; }
+            body { padding-bottom: 60px; }
+            /* Quote banners - clean on mobile */
+            .quote-dashes { display: none; }
+            .quote-text { font-size: 1.1rem !important; white-space: nowrap; }
+            .quote-text::before { content: '✦  '; color: rgba(255,255,255,0.4); font-size: 0.6rem; vertical-align: middle; }
+            .quote-text::after { content: '  ✦'; color: rgba(255,255,255,0.4); font-size: 0.6rem; vertical-align: middle; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav class="nav" id="nav">
+    <div class="container nav-inner">
+        <a href="#" class="nav-logo">JESSI<span>Cakes</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Order Now</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+    <div class="hero-bg">
+        <img src="img/wedding-forever.webp" alt="Always and Forever white tiered wedding cake with roses by JESSICakes Bakery Gilbert AZ">
+    </div>
+    <div class="hero-overlay"></div>
+    <canvas class="hero-particles" id="particles-canvas"></canvas>
+
+    <div class="hero-inner">
+        <div class="hero-text">
+            <div class="hero-badge anim-up">
+                <i class="ph-fill ph-star" style="font-size:0.7rem"></i>
+Where Every Cake Tells a Story
+            </div>
+            <h1 class="anim-up">Custom Cakes & <em>Sweet Creations</em> Made Just for You</h1>
+            <p class="hero-desc anim-up">Handcrafted cakes, cupcakes, cookies, and party bundles for birthdays, weddings, baby showers, and every celebration in between. Made to order in Gilbert, AZ.</p>
+            <div class="hero-buttons anim-up">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="ph ph-cake"></i> Order Now
+                </a>
+                <a href="#gallery" class="btn btn-outline-white">
+                    <i class="ph ph-images"></i> View Our Work
+                </a>
+            </div>
+            <div class="hero-trust anim-up">
+                <div class="hero-trust-item">
+                    <i class="ph-fill ph-check-circle"></i> 176+ Google Reviews
+                </div>
+                <div class="hero-trust-item">
+                    <i class="ph-fill ph-check-circle"></i> Fair Pricing
+                </div>
+                <div class="hero-trust-item">
+                    <i class="ph-fill ph-check-circle"></i> Made to Order
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual anim-right">
+            <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=800&q=80" alt="Custom decorated celebration cake by JESSICakes" class="hero-img-main">
+        </div>
+    </div>
+
+    <div class="hero-marquee">
+        <div class="hero-marquee-track">
+            <span class="hero-marquee-text">&#10022; Custom Cakes &#10022; Wedding Cakes &#10022; Custom Cookies &#10022; Party Bundles &#10022; Cupcakes &#10022; Custom Decor &#10022; Gilbert, AZ &#10022; Made to Order &#10022; Free Consultation &#10022; Custom Cakes &#10022; Wedding Cakes &#10022; Custom Cookies &#10022; Party Bundles &#10022; Cupcakes &#10022; Custom Decor &#10022; Gilbert, AZ &#10022; Made to Order &#10022; Free Consultation</span>
+            <span class="hero-marquee-text">&#10022; Custom Cakes &#10022; Wedding Cakes &#10022; Custom Cookies &#10022; Party Bundles &#10022; Cupcakes &#10022; Custom Decor &#10022; Gilbert, AZ &#10022; Made to Order &#10022; Free Consultation &#10022; Custom Cakes &#10022; Wedding Cakes &#10022; Custom Cookies &#10022; Party Bundles &#10022; Cupcakes &#10022; Custom Decor &#10022; Gilbert, AZ &#10022; Made to Order &#10022; Free Consultation</span>
+        </div>
+    </div>
+</section>
+
+<!-- Wave: dark brown → cream -->
+<div class="wave-divider" style="background:var(--cream)">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C360,80 1080,0 1440,60 L1440,0 L0,0 Z" fill="#3E2723"/>
+  </svg>
+</div>
+
+<!-- ══ MENU & PRICING ══ -->
+<section class="menu-section" id="menu">
+    <!-- Decorative floral elements -->
+    <div class="deco-floral left" style="top:80px;width:180px;height:180px">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="60" stroke="#C48B9F" stroke-width="1"/>
+            <ellipse cx="100" cy="40" rx="20" ry="35" stroke="#C48B9F" stroke-width="0.8"/>
+            <ellipse cx="160" cy="100" rx="35" ry="20" stroke="#C48B9F" stroke-width="0.8"/>
+            <ellipse cx="100" cy="160" rx="20" ry="35" stroke="#C48B9F" stroke-width="0.8"/>
+            <ellipse cx="40" cy="100" rx="35" ry="20" stroke="#C48B9F" stroke-width="0.8"/>
+            <circle cx="100" cy="100" r="12" stroke="#C9A96E" stroke-width="1"/>
+        </svg>
+    </div>
+    <div class="deco-floral right" style="bottom:60px;width:140px;height:140px">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100,20 Q130,60 100,100 Q70,60 100,20Z" stroke="#C9A96E" stroke-width="0.8"/>
+            <path d="M180,100 Q140,130 100,100 Q140,70 180,100Z" stroke="#C9A96E" stroke-width="0.8"/>
+            <path d="M100,180 Q70,140 100,100 Q130,140 100,180Z" stroke="#C9A96E" stroke-width="0.8"/>
+            <path d="M20,100 Q60,70 100,100 Q60,130 20,100Z" stroke="#C9A96E" stroke-width="0.8"/>
+            <circle cx="100" cy="100" r="8" stroke="#C48B9F" stroke-width="1"/>
+        </svg>
+    </div>
+    <span class="deco-ring" style="top:40px;right:12%;width:100px;height:100px;opacity:0.08"></span>
+    <span class="deco-ring gold" style="bottom:80px;left:8%;width:70px;height:70px;opacity:0.1"></span>
+    <div class="container" style="position:relative;z-index:1">
+        <div class="section-label anim-up"><span>What We Make</span></div>
+        <h2 class="section-title anim-up">Handcrafted with Love, <em>Priced with Heart</em></h2>
+        <span class="section-flourish anim-up">&#10045; &#10045; &#10045;</span>
+        <p class="section-subtitle anim-up">Everything is made to order and customized just for you. Starting prices below, and final pricing depends on size, design, and details.</p>
+
+        <div class="menu-grid">
+            <div class="menu-card anim-up">
+                <img class="menu-card-img" src="img/cake-geode.webp" alt="Custom geode rock candy birthday cake by JESSICakes" style="object-position: center 55%">
+                <div class="menu-card-body">
+                    <div class="menu-card-top"><h3>Custom Cakes</h3><span class="price">From $25</span></div>
+                    <p>Birthday, celebration, and theme cakes in your choice of flavor and design. From simple and elegant to over-the-top creative. You dream it, we bake it.</p>
+                </div>
+            </div>
+            <div class="menu-card anim-up">
+                <img class="menu-card-img" src="img/rose-cupcakes.jpg" alt="Elegant rose fondant cupcakes by JESSICakes">
+                <div class="menu-card-body">
+                    <div class="menu-card-top"><h3>Cupcakes</h3><span class="price">From $18/doz</span></div>
+                    <p>Beautifully decorated cupcakes for parties, events, and everyday treats. Custom flavors and themed decorations available.</p>
+                </div>
+            </div>
+            <div class="menu-card anim-up">
+                <img class="menu-card-img" src="img/cookies-nye.jpg" alt="Custom decorated New Years Eve cookie set by JESSICakes">
+                <div class="menu-card-body">
+                    <div class="menu-card-top"><h3>Custom Cookies</h3><span class="price">From $24/doz</span></div>
+                    <p>Hand-decorated sugar cookies with royal icing. Perfect for favors, gifts, and themed events. Custom shapes and designs available.</p>
+                </div>
+            </div>
+            <div class="menu-card anim-up">
+                <img class="menu-card-img" src="img/lattice-pie.jpg" alt="Homemade lattice apple pie by JESSICakes" style="object-position: center 35%">
+                <div class="menu-card-body">
+                    <div class="menu-card-top"><h3>Pies & Cheesecake</h3><span class="price">From $20</span></div>
+                    <p>Homestyle pies and creamy cheesecakes made from scratch. Seasonal flavors available. Perfect for holidays and family gatherings.</p>
+                </div>
+            </div>
+            <div class="menu-card anim-up">
+                <img class="menu-card-img" src="img/party-platter.jpg" alt="Custom dessert platter with cookies and treats by JESSICakes" style="object-position: center 55%">
+                <div class="menu-card-body">
+                    <div class="menu-card-top"><h3>Party Bundles</h3><span class="price">From $150</span></div>
+                    <p>The full package: 10in layer cake, smash cake, 2 dozen cupcakes, 2 dozen cookies, PLUS custom t-shirts, cake toppers, cupcake toppers, banners, and decor. One call, entire party handled.</p>
+                </div>
+            </div>
+            <div class="menu-card anim-up">
+                <img class="menu-card-img" src="img/wedding-jolly.webp" alt="Elegant white tiered wedding cake with gold topper and fairy lights by JESSICakes" style="object-position: center 30%">
+                <div class="menu-card-body">
+                    <div class="menu-card-top"><h3>Wedding Cakes</h3><span class="price">Custom</span></div>
+                    <p>Tiered wedding cakes, dessert tables, and full wedding dessert packages. Schedule a free tasting consultation to get started.</p>
+                </div>
+            </div>
+        </div>
+        <p class="menu-note anim-up">All pricing is a starting point, and every order is custom. Text or call (480) 254-6099 for a personalized quote.</p>
+    </div>
+</section>
+
+<!-- Ribbon banner quote -->
+<div style="background:linear-gradient(135deg, #C48B9F 0%, #A06A7E 100%);text-align:center;padding:28px 24px;position:relative;overflow:hidden">
+    <div class="floating-element" style="top:8px;left:6%;width:5px;height:5px;background:var(--white);border-radius:50%;opacity:0.15;animation:floatMed 5s ease-in-out infinite"></div>
+    <div class="floating-element" style="bottom:10px;right:8%;width:4px;height:4px;background:var(--gold-light);border-radius:50%;opacity:0.12;animation:floatSlow 7s ease-in-out infinite 1s"></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px" class="anim-up">
+        <span class="quote-dashes" style="color:rgba(255,255,255,0.4);font-size:0.8rem;letter-spacing:4px">&#9866;&#9866;&#9866;&#9866; &#10022; &#9866;&#9866;&#9866;&#9866;</span>
+        <span class="quote-text" style="font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--white);display:inline-block">&ldquo;Life is what you bake it&rdquo;</span>
+        <span class="quote-dashes" style="color:rgba(255,255,255,0.4);font-size:0.8rem;letter-spacing:4px">&#9866;&#9866;&#9866;&#9866; &#10022; &#9866;&#9866;&#9866;&#9866;</span>
+    </div>
+</div>
+
+<!-- ══ WHAT MAKES US DIFFERENT ══ -->
+<section class="differ">
+    <div class="container">
+        <div class="section-label anim-up"><span>Why JESSICakes</span></div>
+        <h2 class="section-title anim-up">More Than <em>Just a Bakery</em></h2>
+        <p class="section-subtitle anim-up">What makes us different from every other baker in Gilbert.</p>
+        <div class="differ-flourish anim-up">✦</div>
+
+        <div class="differ-grid">
+            <div class="differ-card anim-up">
+                <div class="icon-wrap"><i class="ph-duotone ph-palette"></i></div>
+                <h3>Cakes + Custom Decor</h3>
+                <p>Need custom t-shirts, toppers, or banners to match? We do that too. Baked goods and party decor from one place.</p>
+            </div>
+            <div class="differ-card anim-up">
+                <div class="icon-wrap"><i class="ph-duotone ph-wallet"></i></div>
+                <h3>Fair, Honest Pricing</h3>
+                <p>No hidden fees, no sticker shock. We post our starting prices because we believe quality custom cakes shouldn't cost a fortune.</p>
+            </div>
+            <div class="differ-card anim-up">
+                <div class="icon-wrap"><i class="ph-duotone ph-heart"></i></div>
+                <h3>Made with Love (Literally)</h3>
+                <p>Every order is personally made by Jessica. No assembly line, no shortcuts. Your cake gets the same love she'd put into her own family's celebrations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="how-it-works">
+    <div class="container">
+        <div class="section-label anim-up"><span>How It Works</span></div>
+        <h2 class="section-title anim-up">From Your Vision to <em>Your Celebration</em></h2>
+        <p class="section-subtitle anim-up">Ordering a custom cake is easy. Here's how we make the magic happen.</p>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon"><i class="ph-duotone ph-chat-text"></i></div>
+                <h3>Tell Us Your Vision</h3>
+                <p>Text, call, or fill out our form. Share your theme, colors, flavors, and any inspiration photos you have.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-icon"><i class="ph-duotone ph-pencil-ruler"></i></div>
+                <h3>We Plan Together</h3>
+                <p>We'll discuss design, sizing, and flavors. You'll get a custom quote with no hidden fees or surprises.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon"><i class="ph-duotone ph-cake"></i></div>
+                <h3>We Bake It Fresh</h3>
+                <p>Jessica personally handcrafts your order from scratch. No shortcuts, no assembly lines. Just love and butter.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <div class="step-icon"><i class="ph-duotone ph-confetti"></i></div>
+                <h3>You Celebrate!</h3>
+                <p>Pick up your creation or have it delivered. Then watch everyone's faces light up when they see it.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section class="gallery" id="gallery">
+    <!-- Floating gold sparkle dots -->
+    <div class="floating-element" style="top:15%;left:5%;width:8px;height:8px;background:var(--gold);border-radius:50%;opacity:0.15;animation:floatSlow 7s ease-in-out infinite"></div>
+    <div class="floating-element" style="top:40%;right:7%;width:6px;height:6px;background:var(--rose);border-radius:50%;opacity:0.12;animation:floatMed 5s ease-in-out infinite 0.5s"></div>
+    <div class="floating-element" style="bottom:20%;left:8%;width:10px;height:10px;background:var(--gold);border-radius:50%;opacity:0.1;animation:floatSlow 9s ease-in-out infinite 1s"></div>
+    <div class="floating-element" style="top:60%;right:3%;width:5px;height:5px;background:var(--rose-light);border-radius:50%;opacity:0.15;animation:floatMed 6s ease-in-out infinite 2s"></div>
+    <!-- Gold corner flourishes -->
+    <div class="floating-element" style="top:20px;left:20px;width:60px;height:60px;border-top:2px solid rgba(201,169,110,0.12);border-left:2px solid rgba(201,169,110,0.12);border-radius:12px 0 0 0"></div>
+    <div class="floating-element" style="bottom:20px;right:20px;width:60px;height:60px;border-bottom:2px solid rgba(201,169,110,0.12);border-right:2px solid rgba(201,169,110,0.12);border-radius:0 0 12px 0"></div>
+    <div class="deco-floral right" style="top:40px;width:160px;height:160px">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100,10 C120,50 150,50 190,30 C170,70 170,100 190,140 C150,120 120,120 100,160 C80,120 50,120 10,140 C30,100 30,70 10,30 C50,50 80,50 100,10Z" stroke="#C48B9F" stroke-width="0.7"/>
+            <circle cx="100" cy="85" r="15" stroke="#C9A96E" stroke-width="0.8"/>
+        </svg>
+    </div>
+    <span class="deco-ring" style="bottom:100px;left:5%;width:90px;height:90px;opacity:0.06"></span>
+    <span class="deco-ring gold" style="top:30%;right:4%;width:60px;height:60px;opacity:0.08"></span>
+    <div class="container" style="position:relative;z-index:1">
+        <div class="section-label anim-up"><span>Our Work</span></div>
+        <h2 class="section-title anim-up">Every Creation is <em>One of a Kind</em></h2>
+        <span class="section-flourish anim-up">&#10045; &#10045; &#10045;</span>
+        <p class="section-subtitle anim-up">Real cakes, cupcakes, cookies, pies, and wedding cakes made for real celebrations in Gilbert and the East Valley.</p>
+
+        <div class="filter-bar anim-up">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="cakes">Cakes</button>
+            <button class="filter-btn" data-filter="cupcakes">Cupcakes</button>
+            <button class="filter-btn" data-filter="cookies">Cookies</button>
+            <button class="filter-btn" data-filter="pies">Pies</button>
+            <button class="filter-btn" data-filter="wedding">Wedding</button>
+        </div>
+
+        <div class="photo-grid anim-scale">
+            <!-- Cakes -->
+            <div class="photo-cell" data-category="cakes">
+                <img src="img/jessicakes-1.jpg" alt="Born Two Be Wild safari themed birthday cake by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Safari Birthday Cake</span></div>
+            </div>
+            <div class="photo-cell" data-category="cakes">
+                <img src="img/jessicakes-3.jpg" alt="Happy Birthday cake with colorful fondant flowers by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Floral Birthday Cake</span></div>
+            </div>
+            <div class="photo-cell" data-category="cakes">
+                <img src="img/cake-geode.webp" alt="Green geode rock candy birthday cake by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Geode Cake</span></div>
+            </div>
+            <div class="photo-cell" data-category="cakes">
+                <img src="img/cake-vampire-diaries.webp" alt="Vampire Diaries themed drip cake with sculpted crow by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Vampire Diaries Cake</span></div>
+            </div>
+            <div class="photo-cell" data-category="cakes">
+                <img src="img/jessicakes-4.jpg" alt="Cheers to 60 Years beer mug sculpted cake by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Sculpted Beer Mug Cake</span></div>
+            </div>
+            <div class="photo-cell" data-category="cakes">
+                <img src="img/jessicakes-2.jpg" alt="Lego themed 5th birthday sheet cake by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Lego Birthday Cake</span></div>
+            </div>
+
+            <!-- Cupcakes -->
+            <div class="photo-cell" data-category="cupcakes">
+                <img src="img/rose-cupcakes.jpg" alt="Elegant rose cupcakes with pink and mauve fondant by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Rose Cupcakes</span></div>
+            </div>
+            <div class="photo-cell" data-category="cupcakes">
+                <img src="img/cars-cupcakes.jpg" alt="Lightning McQueen Cars themed cupcakes by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Cars Cupcakes</span></div>
+            </div>
+            <div class="photo-cell" data-category="cupcakes">
+                <img src="img/lego-cupcakes.jpg" alt="Custom Lego themed cupcakes by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Lego Cupcakes</span></div>
+            </div>
+
+            <!-- Cookies -->
+            <div class="photo-cell" data-category="cookies">
+                <img src="img/custom-cookies-bear.jpg" alt="Custom bear themed first birthday cookies by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Bear Birthday Cookies</span></div>
+            </div>
+            <div class="photo-cell" data-category="cookies">
+                <img src="img/cookies-birthday-88.webp" alt="Pink and teal 88 years loved birthday cookie set by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Birthday Cookie Set</span></div>
+            </div>
+            <div class="photo-cell" data-category="cookies">
+                <img src="img/cookies-quotes.webp" alt="Custom black and gold quote cookies by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Custom Quote Cookies</span></div>
+            </div>
+            <div class="photo-cell" data-category="cookies">
+                <img src="img/jessicakes-6.jpg" alt="Holiday cookie charcuterie board by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Cookie Board</span></div>
+            </div>
+            <div class="photo-cell" data-category="cookies">
+                <img src="img/baby-shower-cookies.jpg" alt="Custom baby shower cookie bouquet by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Baby Shower Cookies</span></div>
+            </div>
+
+            <!-- Pies -->
+            <div class="photo-cell" data-category="pies">
+                <img src="img/lattice-pie.jpg" alt="Homemade lattice apple pie by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Lattice Apple Pie</span></div>
+            </div>
+            <div class="photo-cell" data-category="pies">
+                <img src="img/jessicakes-5.jpg" alt="Custom Happy Birthday cherry cheesecake by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Birthday Cheesecake</span></div>
+            </div>
+
+            <!-- Wedding -->
+            <div class="photo-cell" data-category="wedding">
+                <img src="img/wedding-forever.webp" alt="White tiered wedding cake with white roses and Always and Forever topper by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Always & Forever Wedding Cake</span></div>
+            </div>
+            <div class="photo-cell" data-category="wedding">
+                <img src="img/wedding-jolly.webp" alt="Elegant white tiered wedding cake with gold topper and fairy lights by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Gold & White Wedding Cake</span></div>
+            </div>
+            <div class="photo-cell" data-category="wedding">
+                <img src="img/wedding-masters.webp" alt="Teal ombre tiered wedding cake with Mr and Mrs Masters topper by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Ombre Wedding Cake</span></div>
+            </div>
+            <div class="photo-cell" data-category="wedding">
+                <img src="img/wedding-roses.webp" alt="White wedding cake topped with fresh roses and calla lilies by JESSICakes" loading="lazy">
+                <div class="photo-overlay"><span>Fresh Flower Wedding Cake</span></div>
+            </div>
+        </div>
+
+        <div class="gallery-cta anim-up">
+            <a href="https://instagram.com/jessicakes_bakery_az" target="_blank" rel="noopener noreferrer" class="btn btn-rose">
+                <i class="ph ph-instagram-logo"></i> See More on Instagram
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Ribbon banner quote -->
+<div style="background:linear-gradient(135deg, #C48B9F 0%, #A06A7E 100%);text-align:center;padding:28px 24px;position:relative;overflow:hidden">
+    <div class="floating-element" style="top:6px;left:5%;width:4px;height:4px;background:var(--white);border-radius:50%;opacity:0.15;animation:floatSlow 6s ease-in-out infinite"></div>
+    <div class="floating-element" style="bottom:8px;right:6%;width:5px;height:5px;background:var(--gold-light);border-radius:50%;opacity:0.12;animation:floatMed 8s ease-in-out infinite 1.5s"></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px" class="anim-up">
+        <span class="quote-dashes" style="color:rgba(255,255,255,0.4);font-size:0.8rem;letter-spacing:4px">&#9866;&#9866;&#9866;&#9866; &#10022; &#9866;&#9866;&#9866;&#9866;</span>
+        <span class="quote-text" style="font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--white);display:inline-block">&ldquo;Baked with love, decorated with passion&rdquo;</span>
+        <span class="quote-dashes" style="color:rgba(255,255,255,0.4);font-size:0.8rem;letter-spacing:4px">&#9866;&#9866;&#9866;&#9866; &#10022; &#9866;&#9866;&#9866;&#9866;</span>
+    </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+    <div class="deco-floral left" style="bottom:60px;width:150px;height:150px">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30,170 Q50,120 100,100" stroke="#C9A96E" stroke-width="0.8" fill="none"/>
+            <path d="M100,100 Q80,70 90,30" stroke="#C9A96E" stroke-width="0.8" fill="none"/>
+            <path d="M100,100 Q130,80 160,40" stroke="#C9A96E" stroke-width="0.8" fill="none"/>
+            <ellipse cx="90" cy="25" rx="12" ry="18" stroke="#C48B9F" stroke-width="0.7" fill="none"/>
+            <ellipse cx="163" cy="35" rx="14" ry="16" stroke="#C48B9F" stroke-width="0.7" fill="none"/>
+            <ellipse cx="75" cy="55" rx="10" ry="14" stroke="#C48B9F" stroke-width="0.6" fill="none"/>
+            <circle cx="100" cy="100" r="4" fill="none" stroke="#C9A96E" stroke-width="0.8"/>
+        </svg>
+    </div>
+    <span class="deco-ring gold" style="top:20%;right:8%;width:80px;height:80px;opacity:0.07"></span>
+    <div class="container" style="position:relative;z-index:1">
+        <div class="about-inner">
+            <div class="about-photo anim-left">
+                <img src="img/baker-jessica.jpg" alt="Jessica, custom cake baker and owner of JESSICakes Bakery in Gilbert AZ" loading="lazy">
+                <div class="corner-accent tl"></div>
+                <div class="corner-accent br"></div>
+            </div>
+            <div class="about-text anim-right">
+                <div class="section-label" style="justify-content:flex-start"><span>Meet Jessica</span></div>
+                <h2>The Baker Behind <em>the Magic</em></h2>
+                <p>I'm Jessica, the baker, decorator, and creative mind behind JESSICakes. What started as baking for family birthdays turned into something I never expected: a full custom bakery serving hundreds of families across Gilbert and the East Valley.</p>
+                <p>I believe every celebration deserves something handmade, personal, and beautiful, without breaking the bank. That's why I'm upfront about pricing, I personally make every order, and I won't stop until your cake is exactly what you imagined (or better).</p>
+                <p>Whether it's a simple smash cake for a first birthday or a full dessert table for a wedding, I treat every order like it's for my own family.</p>
+                <span class="about-sig">with love, Jessica</span>
+                <div class="about-stats">
+                    <div class="about-stat">
+                        <div class="about-stat-number">176+</div>
+                        <div class="about-stat-label">Google Reviews</div>
+                    </div>
+                    <div class="about-stat-divider"></div>
+                    <div class="about-stat">
+                        <div class="about-stat-number">4.6<i class="ph-fill ph-star" style="color:var(--gold);font-size:0.8rem"></i></div>
+                        <div class="about-stat-label">Star Rating</div>
+                    </div>
+                    <div class="about-stat-divider"></div>
+                    <div class="about-stat">
+                        <div class="about-stat-number">Gilbert</div>
+                        <div class="about-stat-label">Born & Based</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Wave: blush → brown -->
+<div class="wave-divider" style="background:var(--brown)">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,55 C480,5 960,75 1440,25 L1440,0 L0,0 Z" fill="var(--blush)"/>
+  </svg>
+</div>
+
+<!-- ══ REVIEWS ══ -->
+<section class="reviews" id="reviews">
+    <!-- Floating gold sparkles on dark bg -->
+    <div class="floating-element" style="top:10%;left:4%;width:6px;height:6px;background:var(--gold-light);border-radius:50%;opacity:0.12;animation:floatSlow 8s ease-in-out infinite"></div>
+    <div class="floating-element" style="top:50%;right:5%;width:8px;height:8px;background:var(--gold);border-radius:50%;opacity:0.08;animation:floatMed 6s ease-in-out infinite 1s"></div>
+    <div class="floating-element" style="bottom:15%;left:7%;width:5px;height:5px;background:var(--gold-light);border-radius:50%;opacity:0.1;animation:floatSlow 10s ease-in-out infinite 2s"></div>
+    <div class="container">
+        <div class="section-label anim-up"><span>Testimonials</span></div>
+        <h2 class="section-title anim-up">What Gilbert <em>Loves About Us</em></h2>
+        <p class="section-subtitle anim-up">Real reviews from real customers. We don't hide behind consultations. We let our work speak.</p>
+
+        <div class="reviews-grid">
+            <div class="review-card anim-up">
+                <div class="quote-mark">&ldquo;</div>
+                <div class="review-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                <p class="review-text">"I highly recommend JESSICakes if you are looking for a custom cake at a fair price. The quality is amazing and everything looked and tasted incredible! She's so willing to work with you and personalize everything."</p>
+                <div class="review-footer">
+                    <div>
+                        <div class="review-author">Sarah M.</div>
+                        <div class="review-location"><i class="ph-fill ph-map-pin" style="font-size:0.65rem"></i> Gilbert, AZ</div>
+                    </div>
+                    <div class="review-source">
+                        <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Google
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card anim-up">
+                <div class="quote-mark">&ldquo;</div>
+                <div class="review-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                <p class="review-text">"She made the most beautiful cannoli cake for my husband's birthday. One of my favorite cakes ever! It came out even better than I imagined. We will definitely be back for every celebration."</p>
+                <div class="review-footer">
+                    <div>
+                        <div class="review-author">Michelle T.</div>
+                        <div class="review-location"><i class="ph-fill ph-map-pin" style="font-size:0.65rem"></i> Mesa, AZ</div>
+                    </div>
+                    <div class="review-source">
+                        <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Google
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card anim-up">
+                <div class="quote-mark">&ldquo;</div>
+                <div class="review-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                <p class="review-text">"Best custom cookies I've ever ordered! Packaged beautifully and tasted amazing. Everyone at the party was obsessed. Her items sell out quickly because they're that good."</p>
+                <div class="review-footer">
+                    <div>
+                        <div class="review-author">Amy R.</div>
+                        <div class="review-location"><i class="ph-fill ph-map-pin" style="font-size:0.65rem"></i> Gilbert, AZ</div>
+                    </div>
+                    <div class="review-source">
+                        <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Google
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-badge anim-up">
+            <a href="https://www.google.com/maps/place/JESSICakes+Bakery+%26+Custom+Goods/@33.3528,-111.7890,15z/" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Read All 176+ Reviews on Google
+                <i class="ph ph-arrow-square-out" style="opacity:0.5"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Wave: brown → cream -->
+<div class="wave-divider" style="background:var(--cream)">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,25 C480,75 960,5 1440,55 L1440,0 L0,0 Z" fill="var(--brown)"/>
+  </svg>
+</div>
+
+<!-- ══ FAQ ══ -->
+<section class="faq" id="faq">
+    <div class="deco-floral right" style="top:50px;width:130px;height:130px">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="50" stroke="#C48B9F" stroke-width="0.7"/>
+            <circle cx="100" cy="100" r="30" stroke="#C9A96E" stroke-width="0.6"/>
+            <ellipse cx="100" cy="50" rx="15" ry="25" stroke="#C48B9F" stroke-width="0.6"/>
+            <ellipse cx="150" cy="100" rx="25" ry="15" stroke="#C48B9F" stroke-width="0.6"/>
+            <ellipse cx="100" cy="150" rx="15" ry="25" stroke="#C48B9F" stroke-width="0.6"/>
+            <ellipse cx="50" cy="100" rx="25" ry="15" stroke="#C48B9F" stroke-width="0.6"/>
+        </svg>
+    </div>
+    <span class="deco-ring" style="bottom:25%;left:6%;width:70px;height:70px;opacity:0.06"></span>
+    <div class="container" style="position:relative;z-index:1">
+        <div class="section-label anim-up"><span>Common Questions</span></div>
+        <h2 class="section-title anim-up">Everything You <em>Need to Know</em></h2>
+        <p class="section-subtitle anim-up">Before you order, here are the answers to our most-asked questions.</p>
+
+        <div class="faq-list">
+            <div class="faq-item anim-up">
+                <button onclick="this.parentElement.classList.toggle('active')">
+                    How far in advance should I order?
+                    <i class="ph ph-caret-down"></i>
+                </button>
+                <div class="faq-answer">We recommend at least 1-2 weeks for standard orders and 3-4 weeks for wedding cakes or large events. Rush orders may be available depending on our schedule, so just ask!</div>
+            </div>
+            <div class="faq-item anim-up">
+                <button onclick="this.parentElement.classList.toggle('active')">
+                    How does pricing work?
+                    <i class="ph ph-caret-down"></i>
+                </button>
+                <div class="faq-answer">Our menu shows starting prices. Final pricing depends on size, design complexity, number of tiers, and special details. Text or call us with your vision and we'll give you an honest quote. No hidden fees, no surprises.</div>
+            </div>
+            <div class="faq-item anim-up">
+                <button onclick="this.parentElement.classList.toggle('active')">
+                    Do you deliver or is it pickup only?
+                    <i class="ph ph-caret-down"></i>
+                </button>
+                <div class="faq-answer">We offer both pickup from Gilbert and delivery to the East Valley area. Delivery fees vary by distance. Most customers pick up to ensure their cakes arrive in perfect condition.</div>
+            </div>
+            <div class="faq-item anim-up">
+                <button onclick="this.parentElement.classList.toggle('active')">
+                    What's included in a party bundle?
+                    <i class="ph ph-caret-down"></i>
+                </button>
+                <div class="faq-answer">Our party bundles include a custom cake, cupcakes or cookies, AND matching custom party decor. We're the only bakery in Gilbert that does this. One call and your entire party look is handled.</div>
+            </div>
+            <div class="faq-item anim-up">
+                <button onclick="this.parentElement.classList.toggle('active')">
+                    Do you do tastings for wedding cakes?
+                    <i class="ph ph-caret-down"></i>
+                </button>
+                <div class="faq-answer">Yes! We offer free tasting consultations for wedding orders. We'll discuss your vision, flavors, design, and timeline. Contact us to schedule yours.</div>
+            </div>
+            <div class="faq-item anim-up">
+                <button onclick="this.parentElement.classList.toggle('active')">
+                    What forms of payment do you accept?
+                    <i class="ph ph-caret-down"></i>
+                </button>
+                <div class="faq-answer">We accept Venmo, Zelle, Cash App, and cash. A deposit is required to secure your order date, with the remaining balance due at pickup or delivery.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {"@type": "Question", "name": "How far in advance should I order?", "acceptedAnswer": {"@type": "Answer", "text": "We recommend at least 1-2 weeks for standard orders and 3-4 weeks for wedding cakes or large events. Rush orders may be available depending on our schedule."}},
+        {"@type": "Question", "name": "How does pricing work?", "acceptedAnswer": {"@type": "Answer", "text": "Our menu shows starting prices. Final pricing depends on size, design complexity, number of tiers, and special details. Text or call us for an honest quote. No hidden fees, no surprises."}},
+        {"@type": "Question", "name": "Do you deliver or is it pickup only?", "acceptedAnswer": {"@type": "Answer", "text": "We offer both pickup from Gilbert and delivery to the East Valley area. Delivery fees vary by distance."}},
+        {"@type": "Question", "name": "What's included in a party bundle?", "acceptedAnswer": {"@type": "Answer", "text": "Our party bundles include a custom cake, cupcakes or cookies, AND matching custom party decor. One call and your entire party look is handled."}},
+        {"@type": "Question", "name": "Do you do tastings for wedding cakes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes! We offer free tasting consultations for wedding orders. We'll discuss your vision, flavors, design, and timeline. Contact us to schedule yours."}},
+        {"@type": "Question", "name": "What forms of payment do you accept?", "acceptedAnswer": {"@type": "Answer", "text": "We accept Venmo, Zelle, Cash App, and cash. A deposit is required to secure your order date, with the remaining balance due at pickup or delivery."}}
+    ]
+}
+</script>
+
+<!-- Wave: cream → rose gradient -->
+<div class="wave-divider" style="background:#C48B9F">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,50 C480,0 960,70 1440,30 L1440,0 L0,0 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ══ CONTACT / CTA ══ -->
+<section class="cta-section" id="contact">
+    <div class="container">
+        <div class="section-label anim-up"><span>Let's Talk</span></div>
+        <h2 class="cta-headline anim-up" id="ctaHeadline">Let's Make Something <em style="font-family:'Dancing Script',cursive;color:var(--white);font-size:1.1em">Sweet</em> Together</h2>
+        <p class="cta-subheadline anim-up">Every order starts with a conversation. Tell us about your vision and we'll bring it to life. Custom made just for you in Gilbert, AZ.</p>
+
+        <div class="cta-badges anim-up">
+            <span class="cta-badge"><i class="ph ph-phone"></i> (480) 254-6099</span>
+            <span class="cta-badge"><i class="ph ph-map-pin"></i> Gilbert, AZ 85297</span>
+            <span class="cta-badge"><i class="ph ph-clock"></i> Response within 24 hours</span>
+        </div>
+
+        <div class="cta-form-wrapper anim-up">
+            <form class="cta-form" onsubmit="handleSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(480) 000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Event Date</label>
+                        <div class="datepicker-wrapper">
+                            <input type="text" id="date" name="date" class="datepicker-input" placeholder="Select your event date" readonly>
+                            <div class="datepicker-dropdown" id="datepickerDropdown">
+                                <div class="datepicker-header">
+                                    <button type="button" class="datepicker-nav" id="dpPrev">&#8249;</button>
+                                    <div style="display:flex;gap:8px">
+                                        <select id="dpMonth"></select>
+                                        <select id="dpYear"></select>
+                                    </div>
+                                    <button type="button" class="datepicker-nav" id="dpNext">&#8250;</button>
+                                </div>
+                                <div class="datepicker-weekdays">
+                                    <span class="datepicker-weekday">Sun</span>
+                                    <span class="datepicker-weekday">Mon</span>
+                                    <span class="datepicker-weekday">Tue</span>
+                                    <span class="datepicker-weekday">Wed</span>
+                                    <span class="datepicker-weekday">Thu</span>
+                                    <span class="datepicker-weekday">Fri</span>
+                                    <span class="datepicker-weekday">Sat</span>
+                                </div>
+                                <div class="datepicker-days" id="dpDays"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="event-type">What Do You Need?</label>
+                    <select id="event-type" name="event-type" required>
+                        <option value="" disabled selected>Select your order type</option>
+                        <option value="birthday-cake">Birthday Cake</option>
+                        <option value="wedding-cake">Wedding Cake</option>
+                        <option value="cupcakes">Cupcakes</option>
+                        <option value="cookies">Custom Cookies</option>
+                        <option value="party-bundle">Party Bundle (Cake + Decor)</option>
+                        <option value="baby-shower">Baby Shower</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Tell Us Your Vision</label>
+                    <textarea id="notes" name="notes" placeholder="Theme, colors, flavors, number of guests... tell us everything!"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="inspiration">Upload Your Inspiration</label>
+                    <input type="file" id="inspiration" name="inspiration" accept="image/*" multiple
+                        style="padding:12px;background:var(--cream);border:1.5px dashed rgba(62,39,35,0.15);border-radius:var(--radius-sm);cursor:pointer;width:100%;font-family:'Lato',sans-serif;font-size:0.9rem;color:var(--text-light)">
+                    <span style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;display:block">Pinterest screenshots, photos, or any design inspiration. Max 5 images.</span>
+                </div>
+                <button type="submit" class="cta-submit">Send My Order Request &#127874;</button>
+            </form>
+        </div>
+        <p class="cta-disclaimer anim-up">By appointment only &middot; All orders custom made to order &middot; Serving Gilbert & the East Valley</p>
+    </div>
+</section>
+
+<!-- Footer marquee -->
+<div style="background:var(--gold);overflow:hidden;padding:14px 0;position:relative">
+    <div class="hero-marquee-track">
+        <span class="hero-marquee-text" style="color:var(--brown)">&#10022; 176+ Google Reviews &#10022; 4.6 Star Rating &#10022; Gilbert, AZ &#10022; Made to Order &#10022; Fair Pricing &#10022; Free Consultations &#10022; Wedding Cakes &#10022; Custom Cookies &#10022; Party Bundles &#10022; Serving the East Valley &#10022; 176+ Google Reviews &#10022; 4.6 Star Rating &#10022; Gilbert, AZ &#10022; Made to Order &#10022; Fair Pricing &#10022; Free Consultations &#10022; Wedding Cakes &#10022; Custom Cookies &#10022; Party Bundles &#10022; Serving the East Valley</span>
+        <span class="hero-marquee-text" style="color:var(--brown)">&#10022; 176+ Google Reviews &#10022; 4.6 Star Rating &#10022; Gilbert, AZ &#10022; Made to Order &#10022; Fair Pricing &#10022; Free Consultations &#10022; Wedding Cakes &#10022; Custom Cookies &#10022; Party Bundles &#10022; Serving the East Valley &#10022; 176+ Google Reviews &#10022; 4.6 Star Rating &#10022; Gilbert, AZ &#10022; Made to Order &#10022; Fair Pricing &#10022; Free Consultations &#10022; Wedding Cakes &#10022; Custom Cookies &#10022; Party Bundles &#10022; Serving the East Valley</span>
+    </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">JESSI<span>Cakes</span></div>
+                <p>Handcrafted custom cakes, cookies, cupcakes & party decor. Made to order in Gilbert, AZ with love.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#menu">Menu & Pricing</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#about">About Jessica</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Order Now</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>
+                    <a href="tel:+14802546099" style="color:var(--gold)">(480) 254-6099</a><br>
+                    Gilbert, AZ 85297<br>
+                    By Appointment Only
+                </p>
+                <h4 style="margin-top:20px">We Deliver To</h4>
+                <p style="font-size:0.85rem;line-height:1.8">Gilbert &middot; Mesa &middot; Chandler<br>Queen Creek &middot; San Tan Valley<br>& the East Valley</p>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <p><a href="https://instagram.com/jessicakes_bakery_az" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">@jessicakes_bakery_az</a></p>
+                <p style="margin-top:8px; font-size:0.82rem;">Tag us in your sweet moments!</p>
+                <div style="margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.08)">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53300.98!2d-111.79!3d33.29!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x872ba7c2c82f4f6d%3A0x31e1!2sGilbert%2C+AZ!5e0!3m2!1sen!2sus!4v1" width="100%" height="120" style="border:0;opacity:0.8" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="JESSICakes Bakery location in Gilbert AZ"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+            &copy; 2026 JESSICakes Bakery & Custom Goods. All rights reserved. &middot; Gilbert, AZ &middot; (480) 254-6099
+        </div>
+    </div>
+</footer>
+
+<!-- Mobile bottom bar -->
+<!-- ══ CHAT WIDGET ══ -->
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <img src="https://images.pexels.com/photos/6957921/pexels-photo-6957921.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Jessica" class="chat-avatar">
+        <div class="chat-online-dot"></div>
+        <div class="chat-header-info">
+            <h4>JESSI<span style="font-style:italic;color:var(--gold)">Cakes</span></h4>
+            <span>&#9679; Typically replies within 1 hour</span>
+        </div>
+        <button class="chat-close" id="chatClose" aria-label="Close chat">&#10005;</button>
+    </div>
+    <div class="chat-body">
+        <div class="chat-bubble">
+            <strong>Hi there!</strong> I'm Jessica, the baker behind JESSICakes. Whether you need a custom cake, cookies, or a full party bundle — I'd love to help! What are you looking for?
+        </div>
+        <div class="chat-quick-replies">
+            <button class="chat-quick-btn" data-action="menu">See Menu & Pricing</button>
+            <button class="chat-quick-btn" data-action="gallery">View Our Work</button>
+            <button class="chat-quick-btn" data-action="contact">Get a Quote</button>
+            <button class="chat-quick-btn" data-action="faq">Common Questions</button>
+        </div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Type a message...">
+        <button class="chat-send" id="chatSend" aria-label="Send message">&#10148;</button>
+    </div>
+</div>
+<button class="chat-fab" id="chatFab" aria-label="Open chat">
+    <span class="chat-fab-pulse"></span>
+    <i class="ph-duotone ph-chat-circle-dots" id="chatFabIcon" style="font-size:1.6rem"></i>
+</button>
+
+<div class="mobile-bar">
+    <a href="tel:+14802546099"><i class="ph ph-phone-call"></i> (480) 254-6099</a>
+    <a href="#contact" class="bar-cta"><i class="ph ph-cake"></i> Order Now</a>
+</div>
+
+<!-- ══ SCRIPTS ══ -->
+<script>
+    // Enable JS-dependent styles (FAQ collapse, etc.)
+    document.body.classList.add('js-loaded');
+
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+    // Mobile menu
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+
+    // Scroll animations
+    (function() {
+        const els = document.querySelectorAll('.anim-up, .anim-scale, .anim-left, .anim-right');
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+        }, { threshold: 0.1 });
+        els.forEach(el => obs.observe(el));
+    })();
+
+    // Staggered entrance for How It Works steps
+    (function() {
+        const steps = document.querySelectorAll('.step-card');
+        if (!steps.length) return;
+        const stepObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const cards = e.target.parentElement.querySelectorAll('.step-card');
+                    cards.forEach((card, i) => {
+                        setTimeout(() => card.classList.add('step-visible'), i * 150);
+                    });
+                    stepObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        stepObs.observe(steps[0]);
+    })();
+
+    // Gallery filters
+    (function() {
+        const btns = document.querySelectorAll('.filter-btn');
+        const cells = document.querySelectorAll('.photo-cell');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const f = btn.dataset.filter;
+                cells.forEach(c => c.classList.toggle('filter-hidden', f !== 'all' && c.dataset.category !== f));
+            });
+        });
+    })();
+
+    // Form handler
+    function handleSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.textContent = 'Message Sent! \u2713';
+        btn.style.background = 'var(--gold)';
+        setTimeout(() => { btn.textContent = 'Send My Order Request \uD83C\uDF82'; btn.style.background = ''; e.target.reset(); }, 3000);
+    }
+
+    // Sprinkle particles
+    (function() {
+        const canvas = document.getElementById('particles-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const colors = ['#E8A0BF', '#F5D5E0', '#C9A96E', '#D4B87A', '#FFF0F5', '#FFFFFF'];
+        function resize() { const h = canvas.parentElement; canvas.width = h.clientWidth; canvas.height = h.clientHeight; }
+        resize(); window.addEventListener('resize', resize);
+        function create() {
+            return { x: Math.random()*canvas.width, y: -10, size: Math.random()*5+2, speedY: Math.random()*1+0.3,
+                speedX: (Math.random()-0.5)*0.6, color: colors[Math.floor(Math.random()*colors.length)],
+                rotation: Math.random()*360, rotSpeed: (Math.random()-0.5)*3,
+                shape: Math.random()>0.5?'c':'r', opacity: Math.random()*0.3+0.1 };
+        }
+        for (let i=0;i<35;i++) { const p=create(); p.y=Math.random()*canvas.height; particles.push(p); }
+        function animate() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            if (particles.length<45&&Math.random()>0.93) particles.push(create());
+            particles.forEach((p,i)=>{
+                p.y+=p.speedY; p.x+=p.speedX; p.rotation+=p.rotSpeed;
+                if (p.y>canvas.height+10) particles[i]=create();
+                ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rotation*Math.PI/180);
+                ctx.globalAlpha=p.opacity; ctx.fillStyle=p.color;
+                if (p.shape==='c'){ctx.beginPath();ctx.arc(0,0,p.size,0,Math.PI*2);ctx.fill();}
+                else ctx.fillRect(-p.size,-p.size/2,p.size*2,p.size);
+                ctx.restore();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    })();
+
+    // Confetti on CTA scroll
+    (function() {
+        const h = document.getElementById('ctaHeadline');
+        if (!h || typeof confetti !== 'function') return;
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    confetti({particleCount:120,angle:60,spread:65,origin:{x:0.3,y:0.8},colors:['#C9908A','#F2D0A9','#3D1C02','#D4AF6E','#FAF3EC'],startVelocity:55,decay:0.92,gravity:1,ticks:180});
+                    confetti({particleCount:120,angle:120,spread:65,origin:{x:0.7,y:0.8},colors:['#C9908A','#F2D0A9','#3D1C02','#D4AF6E','#FAF3EC'],startVelocity:55,decay:0.92,gravity:1,ticks:180});
+                    obs.unobserve(h);
+                }
+            });
+        }, {threshold:0.1});
+        obs.observe(h);
+    })();
+</script>
+
+<!-- Schema Markup -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "JESSICakes Bakery & Custom Goods",
+    "description": "Handcrafted custom cakes, cupcakes, cookies, and party bundles in Gilbert, AZ. Made to order for birthdays, weddings, baby showers, and every sweet celebration.",
+    "telephone": "(480) 254-6099",
+    "address": {"@type": "PostalAddress", "addressLocality": "Gilbert", "addressRegion": "AZ", "postalCode": "85297", "addressCountry": "US"},
+    "geo": {"@type": "GeoCoordinates", "latitude": "33.2923", "longitude": "-111.7570"},
+    "url": "https://jessicakes-bakery-preview.netlify.app/",
+    "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200&q=80",
+    "priceRange": "$",
+    "servesCuisine": "Bakery, Custom Cakes, Cupcakes, Cookies",
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "09:00", "closes": "15:00"}
+    ],
+    "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "176"},
+    "sameAs": ["https://instagram.com/jessicakes_bakery_az"]
+}
+</script>
+<script type="application/ld+json">
+[
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Custom Cakes",
+        "description": "Handcrafted custom cakes for birthdays, celebrations, and special events in Gilbert, AZ.",
+        "brand": {"@type": "Brand", "name": "JESSICakes Bakery & Custom Goods"},
+        "offers": {"@type": "Offer", "price": "25.00", "priceCurrency": "USD", "availability": "https://schema.org/MadeToOrder", "priceValidUntil": "2026-12-31"},
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "176"}
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Custom Cupcakes",
+        "description": "Beautifully decorated custom cupcakes for parties and events. Available by the dozen.",
+        "brand": {"@type": "Brand", "name": "JESSICakes Bakery & Custom Goods"},
+        "offers": {"@type": "Offer", "price": "18.00", "priceCurrency": "USD", "availability": "https://schema.org/MadeToOrder", "priceValidUntil": "2026-12-31"},
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "176"}
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Custom Cookies",
+        "description": "Hand-decorated custom cookies for baby showers, birthdays, and holidays in Gilbert, AZ.",
+        "brand": {"@type": "Brand", "name": "JESSICakes Bakery & Custom Goods"},
+        "offers": {"@type": "Offer", "price": "24.00", "priceCurrency": "USD", "availability": "https://schema.org/MadeToOrder", "priceValidUntil": "2026-12-31"},
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "176"}
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Party Bundles",
+        "description": "Complete party packages including custom cake, cupcakes or cookies, and matching decor.",
+        "brand": {"@type": "Brand", "name": "JESSICakes Bakery & Custom Goods"},
+        "offers": {"@type": "Offer", "price": "150.00", "priceCurrency": "USD", "availability": "https://schema.org/MadeToOrder", "priceValidUntil": "2026-12-31"},
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "176"}
+    }
+]
+</script>
+
+<!-- Custom Date Picker -->
+<script>
+(function() {
+    const input = document.getElementById('date');
+    const dropdown = document.getElementById('datepickerDropdown');
+    const monthSelect = document.getElementById('dpMonth');
+    const yearSelect = document.getElementById('dpYear');
+    const daysGrid = document.getElementById('dpDays');
+    const prevBtn = document.getElementById('dpPrev');
+    const nextBtn = document.getElementById('dpNext');
+
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const today = new Date();
+    let currentMonth = today.getMonth();
+    let currentYear = today.getFullYear();
+    let selectedDate = null;
+
+    // Populate month select
+    months.forEach((m, i) => {
+        const opt = document.createElement('option');
+        opt.value = i; opt.textContent = m;
+        monthSelect.appendChild(opt);
+    });
+
+    // Populate year select (current year + 3 years ahead)
+    for (let y = today.getFullYear(); y <= today.getFullYear() + 3; y++) {
+        const opt = document.createElement('option');
+        opt.value = y; opt.textContent = y;
+        yearSelect.appendChild(opt);
+    }
+
+    function renderCalendar() {
+        monthSelect.value = currentMonth;
+        yearSelect.value = currentYear;
+        daysGrid.innerHTML = '';
+
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const daysInPrev = new Date(currentYear, currentMonth, 0).getDate();
+
+        // Previous month's trailing days
+        for (let i = firstDay - 1; i >= 0; i--) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'datepicker-day outside';
+            btn.textContent = daysInPrev - i;
+            daysGrid.appendChild(btn);
+        }
+
+        // Current month days
+        for (let d = 1; d <= daysInMonth; d++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'datepicker-day';
+            btn.textContent = d;
+
+            const thisDate = new Date(currentYear, currentMonth, d);
+
+            if (d === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()) {
+                btn.classList.add('today');
+            }
+
+            if (selectedDate && d === selectedDate.getDate() && currentMonth === selectedDate.getMonth() && currentYear === selectedDate.getFullYear()) {
+                btn.classList.add('selected');
+            }
+
+            btn.addEventListener('click', function() {
+                selectedDate = new Date(currentYear, currentMonth, d);
+                const formatted = months[currentMonth] + ' ' + d + ', ' + currentYear;
+                input.value = formatted;
+                renderCalendar();
+                setTimeout(() => dropdown.classList.remove('open'), 200);
+            });
+
+            daysGrid.appendChild(btn);
+        }
+
+        // Next month's leading days
+        const totalCells = firstDay + daysInMonth;
+        const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+        for (let i = 1; i <= remaining; i++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'datepicker-day outside';
+            btn.textContent = i;
+            daysGrid.appendChild(btn);
+        }
+    }
+
+    // Toggle dropdown
+    input.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdown.classList.toggle('open');
+    });
+
+    // Prevent dropdown from closing when clicking inside it
+    dropdown.addEventListener('click', function(e) {
+        e.stopPropagation();
+    });
+
+    // Close on outside click
+    document.addEventListener('click', function() {
+        dropdown.classList.remove('open');
+    });
+
+    // Nav buttons
+    prevBtn.addEventListener('click', function() {
+        currentMonth--;
+        if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+        renderCalendar();
+    });
+
+    nextBtn.addEventListener('click', function() {
+        currentMonth++;
+        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+        renderCalendar();
+    });
+
+    // Select changes
+    monthSelect.addEventListener('change', function() {
+        currentMonth = parseInt(this.value);
+        renderCalendar();
+    });
+
+    yearSelect.addEventListener('change', function() {
+        currentYear = parseInt(this.value);
+        renderCalendar();
+    });
+
+    renderCalendar();
+})();
+</script>
+
+<!-- Chat Widget Script -->
+<script>
+(function() {
+    const fab = document.getElementById('chatFab');
+    const win = document.getElementById('chatWindow');
+    const closeBtn = document.getElementById('chatClose');
+    const fabIcon = document.getElementById('chatFabIcon');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+    const quickBtns = document.querySelectorAll('.chat-quick-btn');
+
+    // Toggle chat
+    fab.addEventListener('click', function() {
+        const isOpen = win.classList.toggle('open');
+        fab.classList.toggle('open');
+        fabIcon.className = isOpen ? 'ph ph-x' : 'ph-duotone ph-chat-circle-dots';
+        if (isOpen) chatInput.focus();
+    });
+
+    closeBtn.addEventListener('click', function() {
+        win.classList.remove('open');
+        fab.classList.remove('open');
+        fabIcon.className = 'ph-duotone ph-chat-circle-dots';
+    });
+
+    // Quick reply buttons - scroll to sections
+    quickBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            const action = this.dataset.action;
+            const sectionMap = {
+                menu: '#menu',
+                gallery: '#gallery',
+                contact: '#contact',
+                faq: '#faq'
+            };
+            const target = document.querySelector(sectionMap[action]);
+            if (target) {
+                win.classList.remove('open');
+                fab.classList.remove('open');
+                fabIcon.className = 'ph-duotone ph-chat-circle-dots';
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Send button - scroll to contact form
+    chatSend.addEventListener('click', function() {
+        const msg = chatInput.value.trim();
+        if (msg) {
+            // Pre-fill the vision textarea with the message
+            const vision = document.getElementById('message');
+            if (vision) vision.value = msg;
+            chatInput.value = '';
+            win.classList.remove('open');
+            fab.classList.remove('open');
+            fabIcon.className = 'ph-duotone ph-chat-circle-dots';
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
+    // Enter key sends
+    chatInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); chatSend.click(); }
+    });
+})();
+</script>
+</body>
+</html>
